@@ -4,7 +4,7 @@ import LinearGradient from 'react-native-linear-gradient';
 import { cn } from '../../lib/utils';
 import { colors, gradients } from '../../lib/theme';
 
-export type ButtonVariant =
+type ButtonVariant =
   | 'default'
   | 'secondary'
   | 'outline'
@@ -15,7 +15,7 @@ export type ButtonVariant =
   | 'warning'
   | 'link';
 
-export type ButtonSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'icon' | 'iconSm' | 'iconLg';
+type ButtonSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'icon' | 'iconSm' | 'iconLg';
 
 interface ButtonProps extends Omit<PressableProps, 'style'> {
   variant?: ButtonVariant;

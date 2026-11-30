@@ -25,10 +25,6 @@ export function Skeleton({ className, style, ...rest }: ViewProps & { className?
   );
 }
 
-export function SkeletonCircle({ size = 40, className }: { size?: number; className?: string }) {
-  return <Skeleton className={cn('rounded-full', className)} style={{ width: size, height: size }} />;
-}
-
 /** Matches the web app's card skeleton (thumbnail + lines + footer). */
 export function SkeletonCard() {
   return (

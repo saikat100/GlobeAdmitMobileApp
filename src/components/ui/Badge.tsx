@@ -2,7 +2,7 @@ import React from 'react';
 import { Text, View } from 'react-native';
 import { cn } from '../../lib/utils';
 
-export type BadgeVariant = 'default' | 'secondary' | 'success' | 'warning' | 'danger' | 'info' | 'indigo';
+type BadgeVariant = 'default' | 'secondary' | 'success' | 'warning' | 'danger' | 'info' | 'indigo';
 
 const variantStyles: Record<BadgeVariant, string> = {
   default: 'bg-slate-100 text-slate-700',

@@ -13,8 +13,8 @@ import { colors } from '../../lib/theme';
 import type { RootStackScreenProps } from '../../navigation/types';
 
 const loginSchema = z.object({
-  email: z.email('Invalid email'),
-  password: z.string().min(1, 'Password required'),
+  email: z.email('Enter a valid email address'),
+  password: z.string().min(1, 'Enter your password'),
 });
 
 type LoginFormData = z.infer<typeof loginSchema>;
@@ -39,9 +39,9 @@ export default function LoginScreen({ navigation }: RootStackScreenProps<'Login'
       navigation.goBack();
     } catch (err: any) {
       if (err?.status === 401 || err?.status === 404) {
-        setFormError('Invalid email or password.');
+        setFormError('Email or password is incorrect. Check them and try again.');
       } else {
-        setFormError(err?.message ?? 'Login failed. Please try again.');
+        setFormError(err?.message ?? 'Could not sign in. Please try again.');
       }
     } finally {
       setSubmitting(false);

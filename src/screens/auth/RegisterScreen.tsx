@@ -17,7 +17,7 @@ import type { RootStackScreenProps } from '../../navigation/types';
 const baseSchema = z
   .object({
     name: z.string().min(2, 'Name must be at least 2 characters'),
-    email: z.email('Invalid email address'),
+    email: z.email('Enter a valid email address'),
     password: z
       .string()
       .min(8, 'Password must be at least 8 characters')
@@ -48,7 +48,7 @@ function getPasswordStrength(password: string): { score: number; label: string; 
   if (score <= 2) return { score, label: 'Fair', color: '#fb923c' };
   if (score <= 3) return { score, label: 'Good', color: '#facc15' };
   if (score <= 4) return { score, label: 'Strong', color: '#84cc16' };
-  return { score, label: 'Very Strong', color: colors.emerald[500] };
+  return { score, label: 'Very strong', color: colors.emerald[500] };
 }
 
 export default function RegisterScreen({ navigation }: RootStackScreenProps<'Register'>) {
@@ -85,9 +85,9 @@ export default function RegisterScreen({ navigation }: RootStackScreenProps<'Reg
       navigation.goBack();
     } catch (err: any) {
       if (err?.status === 409) {
-        setFormError('An account with this email already exists. Please login instead.');
+        setFormError('An account with this email already exists. Please sign in instead.');
       } else {
-        setFormError(err?.message ?? 'Registration failed. Please try again.');
+        setFormError(err?.message ?? 'Could not create your account. Please try again.');
       }
     } finally {
       setSubmitting(false);
@@ -111,8 +111,8 @@ export default function RegisterScreen({ navigation }: RootStackScreenProps<'Reg
                 <User size={22} color={colors.primary[600]} />
               </View>
               <View className="items-center">
-                <Text className="font-bold text-slate-900">I Need Services</Text>
-                <Text className="text-xs text-slate-500 text-center mt-1">Browse and book from top agencies</Text>
+                <Text className="font-bold text-slate-900">I am a student or guardian</Text>
+                <Text className="text-xs text-slate-500 text-center mt-1">Find verified agencies and book services</Text>
               </View>
             </Pressable>
 
@@ -123,8 +123,8 @@ export default function RegisterScreen({ navigation }: RootStackScreenProps<'Reg
                 <Building2 size={22} color={colors.primary[600]} />
               </View>
               <View className="items-center">
-                <Text className="font-bold text-slate-900">I&apos;m an Agency</Text>
-                <Text className="text-xs text-slate-500 text-center mt-1">List your services and grow your business</Text>
+                <Text className="font-bold text-slate-900">I am an agency</Text>
+                <Text className="text-xs text-slate-500 text-center mt-1">Add your services and receive bookings</Text>
               </View>
             </Pressable>
           </View>
@@ -132,7 +132,7 @@ export default function RegisterScreen({ navigation }: RootStackScreenProps<'Reg
           <View className="flex-row justify-center mt-8">
             <Text className="text-sm text-slate-500">Already have an account? </Text>
             <Button variant="link" size="sm" className="p-0 h-auto" onPress={() => navigation.navigate('Login')}>
-              Login
+              Sign in
             </Button>
           </View>
         </View>
@@ -147,10 +147,10 @@ export default function RegisterScreen({ navigation }: RootStackScreenProps<'Reg
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} className="flex-1">
         <ScrollView keyboardShouldPersistTaps="handled" contentContainerClassName="px-5 pt-4 pb-10">
           <Text className="text-2xl font-bold text-slate-900">
-            {role === 'AGENCY' ? 'Create Agency Account' : 'Create Your Account'}
+            {role === 'AGENCY' ? 'Create an agency account' : 'Create your account'}
           </Text>
           <Text className="text-sm text-slate-500 mt-1 mb-6">
-            {role === 'AGENCY' ? 'Set up your agency profile' : 'Start booking top services today'}
+            {role === 'AGENCY' ? 'Set up your agency. The GlobeAdmit team verifies agencies before they are marked Verified.' : 'Book verified agencies for yourself or on behalf of a student.'}
           </Text>
 
           <View className="gap-4">
@@ -159,8 +159,8 @@ export default function RegisterScreen({ navigation }: RootStackScreenProps<'Reg
               name="name"
               render={({ field: { onChange, onBlur, value } }) => (
                 <Input
-                  label="Full Name"
-                  placeholder="John Doe"
+                  label="Full name"
+                  placeholder="Your full name"
                   autoComplete="name"
                   value={value}
                   onChangeText={onChange}
@@ -177,8 +177,8 @@ export default function RegisterScreen({ navigation }: RootStackScreenProps<'Reg
                 name="agencyName"
                 render={({ field: { onChange, onBlur, value } }) => (
                   <Input
-                    label="Agency Name"
-                    placeholder="Acme Education Consultancy"
+                    label="Agency name"
+                    placeholder="Your agency or consultancy name"
                     value={value}
                     onChangeText={onChange}
                     onBlur={onBlur}
@@ -214,7 +214,7 @@ export default function RegisterScreen({ navigation }: RootStackScreenProps<'Reg
               render={({ field: { onChange, onBlur, value } }) => (
                 <Input
                   label="Phone (optional)"
-                  placeholder="+1 234 567 8900"
+                  placeholder="+880 1XXX-XXXXXX"
                   keyboardType="phone-pad"
                   autoComplete="tel"
                   value={value}
@@ -277,7 +277,7 @@ export default function RegisterScreen({ navigation }: RootStackScreenProps<'Reg
               name="confirmPassword"
               render={({ field: { onChange, onBlur, value } }) => (
                 <Input
-                  label="Confirm Password"
+                  label="Confirm password"
                   placeholder="Re-enter your password"
                   secureTextEntry={!showConfirmPassword}
                   autoComplete="password-new"
@@ -334,7 +334,7 @@ export default function RegisterScreen({ navigation }: RootStackScreenProps<'Reg
           <View className="flex-row justify-center mt-8">
             <Text className="text-sm text-slate-500">Already have an account? </Text>
             <Button variant="link" size="sm" className="p-0 h-auto" onPress={() => navigation.navigate('Login')}>
-              Login
+              Sign in
             </Button>
           </View>
         </ScrollView>

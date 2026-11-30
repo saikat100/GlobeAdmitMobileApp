@@ -1,7 +1,7 @@
 import React from 'react';
 import { Image, Pressable, Text, View } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
-import { BadgeCheck, Star } from 'lucide-react-native';
+import { BadgeCheck } from 'lucide-react-native';
 import type { PriceType, Service } from '../../types';
 import { formatCurrency } from '../../lib/utils';
 import { colors, gradients } from '../../lib/theme';

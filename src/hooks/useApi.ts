@@ -29,7 +29,7 @@ export function useApi<T = unknown>(
         setState({ data, loading: false, error: null });
         return data;
       } catch (err: any) {
-        const msg = err?.message || err?.response?.data?.message || 'Something went wrong';
+        const msg = err?.message || err?.response?.data?.message || 'Something went wrong. Please try again.';
         setState(s => ({ ...s, loading: false, error: msg }));
         return null;
       }

@@ -4,7 +4,7 @@ import { tokenStorage } from '../lib/storage';
 
 // ─── Error Type ───────────────────────────────────────────────────────────────
 
-export interface AppError {
+interface AppError {
   message: string;
   status: number;
   errors?: unknown[];

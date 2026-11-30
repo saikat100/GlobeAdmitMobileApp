@@ -42,11 +42,3 @@ export const gradients = {
   warning: [colors.amber[600], colors.amber[500]],
 };
 
-export const radius = {
-  sm: 6,
-  md: 8,
-  lg: 12,
-  xl: 16,
-  '2xl': 20,
-  full: 9999,
-};

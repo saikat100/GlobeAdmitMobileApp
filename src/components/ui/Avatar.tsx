@@ -1,10 +1,10 @@
 import React from 'react';
-import { Image, Text, View } from 'react-native';
+import { Image, Text } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 import { cn, getInitials } from '../../lib/utils';
 import { gradients } from '../../lib/theme';
 
-export type AvatarSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
+type AvatarSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 
 const sizeStyles: Record<AvatarSize, { box: string; text: string }> = {
   xs: { box: 'w-6 h-6 rounded-full', text: 'text-[10px]' },

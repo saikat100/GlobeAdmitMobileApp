@@ -42,8 +42,8 @@ export default function BlogDetailScreen({ navigation, route }: RootStackScreenP
 
             <View className="flex-row flex-wrap items-center gap-5">
               <View className="flex-row items-center gap-2">
-                <Avatar uri={blog.author?.avatar} name={blog.author?.name ?? 'GlobeAdmit Team'} size="xs" />
-                <Text className="text-sm font-medium text-slate-700">{blog.author?.name ?? 'GlobeAdmit Team'}</Text>
+                <Avatar uri={blog.author?.avatar} name={blog.author?.name ?? 'GlobeAdmit team'} size="xs" />
+                <Text className="text-sm font-medium text-slate-700">{blog.author?.name ?? 'GlobeAdmit team'}</Text>
               </View>
               {blog.publishedAt || blog.createdAt ? (
                 <View className="flex-row items-center gap-1.5">

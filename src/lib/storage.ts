@@ -1,8 +1,8 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 // Keys must match across api/client.ts and context/AuthContext.tsx.
-export const ACCESS_TOKEN_KEY = 'accessToken';
-export const REFRESH_TOKEN_KEY = 'refreshToken';
+const ACCESS_TOKEN_KEY = 'accessToken';
+const REFRESH_TOKEN_KEY = 'refreshToken';
 
 export const tokenStorage = {
   getAccessToken: () => AsyncStorage.getItem(ACCESS_TOKEN_KEY),

@@ -20,44 +20,6 @@ export function formatDate(date: string | Date): string {
   );
 }
 
-export function formatDateTime(date: string | Date): string {
-  return new Intl.DateTimeFormat('en-US', {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric',
-    hour: 'numeric',
-    minute: '2-digit',
-  }).format(new Date(date));
-}
-
-export function formatRelativeTime(date: string | Date): string {
-  const now = Date.now();
-  const then = new Date(date).getTime();
-  const diffSec = Math.round((then - now) / 1000);
-  const abs = Math.abs(diffSec);
-
-  const units: [Intl.RelativeTimeFormatUnit, number][] = [
-    ['year', 31536000],
-    ['month', 2592000],
-    ['week', 604800],
-    ['day', 86400],
-    ['hour', 3600],
-    ['minute', 60],
-  ];
-
-  for (const [unit, secs] of units) {
-    if (abs >= secs) {
-      const rtf = new Intl.RelativeTimeFormat('en', { numeric: 'auto' });
-      return rtf.format(Math.round(diffSec / secs), unit);
-    }
-  }
-  return 'just now';
-}
-
-export function truncate(str: string, length: number): string {
-  return str.length > length ? str.substring(0, length) + '...' : str;
-}
-
 export function getInitials(name: string): string {
   return name
     .trim()

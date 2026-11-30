@@ -5,7 +5,6 @@ import LinearGradient from 'react-native-linear-gradient';
 import { BadgeCheck, Calendar, Check, CircleAlert, Clock, MapPin, Star } from 'lucide-react-native';
 import { useApi } from '../../hooks/useApi';
 import { getServiceBySlug } from '../../api/service.api';
-import { useBooking } from '../../hooks/useBooking';
 import { useAuth } from '../../context/AuthContext';
 import { Screen } from '../../components/ui/Screen';
 import { Header } from '../../components/ui/Header';
@@ -32,7 +31,6 @@ type Tab = 'overview' | 'requirements' | 'reviews';
 export default function ServiceDetailScreen({ navigation, route }: RootStackScreenProps<'ServiceDetail'>) {
   const { slug } = route.params;
   const { isAuthenticated } = useAuth();
-  const { createBooking, loading: bookingLoading } = useBooking();
   const [activeTab, setActiveTab] = useState<Tab>('overview');
   const insets = useSafeAreaInsets();
 
@@ -44,10 +42,8 @@ export default function ServiceDetailScreen({ navigation, route }: RootStackScre
       return;
     }
     if (!service) return;
-    // Booking flow (documents, payment, confirmation) lands in the next pass —
-    // for now, be upfront rather than faking a working checkout.
-    Alert.alert('Coming soon', 'Booking is being built in the next update. Thanks for your patience!');
-    void createBooking;
+    // The booking flow is not built in the app yet; say so rather than faking it.
+    Alert.alert('Booking is not in the app yet', 'You can book this service on the GlobeAdmit website.');
   };
 
   if (loading) {
@@ -177,7 +173,7 @@ export default function ServiceDetailScreen({ navigation, route }: RootStackScre
                   <Text className="text-slate-600 leading-relaxed text-sm">{service.description}</Text>
                   {service.features && service.features.length > 0 ? (
                     <View className="gap-2.5">
-                      <Text className="text-sm font-bold text-slate-900">What&apos;s Included</Text>
+                      <Text className="text-sm font-bold text-slate-900">What&apos;s included</Text>
                       {service.features.map((f, i) => (
                         <View key={i} className="flex-row items-start gap-2.5">
                           <View className="w-5 h-5 rounded-full bg-emerald-100 items-center justify-center mt-0.5">
@@ -213,7 +209,7 @@ export default function ServiceDetailScreen({ navigation, route }: RootStackScre
                 service.totalReviews === 0 ? (
                   <View className="items-center py-8">
                     <Star size={32} color={colors.slate[200]} />
-                    <Text className="text-sm text-slate-400 mt-3">No reviews yet. Be the first to book!</Text>
+                    <Text className="text-sm text-slate-400 mt-3">No reviews yet. Reviews appear after students complete a booking.</Text>
                   </View>
                 ) : (
                   <View className="items-center bg-slate-50 rounded-xl p-4">
@@ -244,8 +240,8 @@ export default function ServiceDetailScreen({ navigation, route }: RootStackScre
           <Text className="text-xl font-black text-primary-600">{formatCurrency(service.price, service.currency)}</Text>
           <Text className="text-[11px] text-slate-400">{PRICE_TYPE_LABEL[service.priceType]}</Text>
         </View>
-        <Button size="lg" onPress={handleBook} isLoading={bookingLoading}>
-          Book This Service
+        <Button size="lg" onPress={handleBook}>
+          Book this service
         </Button>
       </View>
     </Screen>

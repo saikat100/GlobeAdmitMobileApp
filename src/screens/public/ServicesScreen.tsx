@@ -21,9 +21,9 @@ import type { TabScreenProps } from '../../navigation/types';
 
 const SORT_OPTIONS = [
   { value: 'latest', label: 'Latest' },
-  { value: 'price_asc', label: 'Price: Low to High' },
-  { value: 'price_desc', label: 'Price: High to Low' },
-  { value: 'rating', label: 'Highest Rated' },
+  { value: 'price_asc', label: 'Price: low to high' },
+  { value: 'price_desc', label: 'Price: high to low' },
+  { value: 'rating', label: 'Highest rated' },
 ];
 
 // The API only accepts sortBy=price|rating|createdAt + a separate sortOrder
@@ -135,7 +135,7 @@ export default function ServicesScreen({ navigation, route }: TabScreenProps<'Se
               icon={<LayoutGrid size={28} color={colors.slate[300]} />}
               title="No services found"
               subtitle={error ?? "We couldn't find any services matching your criteria."}
-              actionLabel={hasActiveFilters ? 'Clear Filters' : undefined}
+              actionLabel={hasActiveFilters ? 'Clear filters' : undefined}
               onAction={resetFilters}
             />
           }
@@ -159,13 +159,13 @@ export default function ServicesScreen({ navigation, route }: TabScreenProps<'Se
           ))}
         </View>
 
-        <Text className="text-sm font-semibold text-slate-800 mb-2.5">Price Range</Text>
+        <Text className="text-sm font-semibold text-slate-800 mb-2.5">Price range</Text>
         <View className="flex-row gap-3 mb-5">
           <Input containerClassName="flex-1" placeholder="Min" keyboardType="numeric" value={minPrice} onChangeText={setMinPrice} />
           <Input containerClassName="flex-1" placeholder="Max" keyboardType="numeric" value={maxPrice} onChangeText={setMaxPrice} />
         </View>
 
-        <Text className="text-sm font-semibold text-slate-800 mb-2.5">Minimum Rating</Text>
+        <Text className="text-sm font-semibold text-slate-800 mb-2.5">Minimum rating</Text>
         <View className="flex-row gap-2 mb-5">
           {[1, 2, 3, 4, 5].map(star => (
             <Pressable key={star} onPress={() => setRating(rating === star ? undefined : star)} hitSlop={4}>
@@ -174,7 +174,7 @@ export default function ServicesScreen({ navigation, route }: TabScreenProps<'Se
           ))}
         </View>
 
-        <Text className="text-sm font-semibold text-slate-800 mb-2.5">Sort By</Text>
+        <Text className="text-sm font-semibold text-slate-800 mb-2.5">Sort by</Text>
         <View className="flex-row flex-wrap gap-2 mb-2">
           {SORT_OPTIONS.map(opt => (
             <Chip key={opt.value} label={opt.label} selected={sortBy === opt.value} onPress={() => setSortBy(opt.value)} />
@@ -182,7 +182,7 @@ export default function ServicesScreen({ navigation, route }: TabScreenProps<'Se
         </View>
 
         <Button variant="outline" fullWidth className="mt-4" onPress={resetFilters} leftIcon={<X size={14} color={colors.slate[700]} />}>
-          Clear Filters
+          Clear filters
         </Button>
         <Button fullWidth className="mt-2.5" onPress={() => setFilterOpen(false)}>
           Show Results

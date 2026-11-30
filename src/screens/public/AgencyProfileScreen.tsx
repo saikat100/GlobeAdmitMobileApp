@@ -189,7 +189,7 @@ export default function AgencyProfileScreen({ navigation, route }: RootStackScre
               </View>
 
               <View className="bg-white rounded-2xl border border-slate-100 p-5 gap-3">
-                <Text className="text-sm font-bold text-slate-900">Contact Information</Text>
+                <Text className="text-sm font-bold text-slate-900">Contact information</Text>
                 {agency.email ? (
                   <Button
                     variant="ghostNeutral"

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import LinearGradient from 'react-native-linear-gradient';
-import { ArrowRight, Building2, CalendarCheck, CheckCircle2, ChevronRight, ShieldCheck, Search as SearchIcon, Sparkles, TrendingUp, Users } from 'lucide-react-native';
+import { ArrowRight, Building2, CalendarCheck, FileText, ChevronRight, ShieldCheck, Search as SearchIcon, Sparkles, BadgeCheck } from 'lucide-react-native';
 import { useApi } from '../../hooks/useApi';
 import { getCategories } from '../../api/category.api';
 import { getFeaturedServices } from '../../api/service.api';
@@ -18,9 +18,9 @@ import type { Agency, Service, ServiceCategory } from '../../types';
 import type { TabScreenProps } from '../../navigation/types';
 
 const HOW_IT_WORKS = [
-  { step: '01', title: 'Search & Browse', desc: 'Explore hundreds of verified listings and filter by category, price, and rating.', Icon: SearchIcon, tint: colors.primary[600], bg: 'bg-indigo-50' },
-  { step: '02', title: 'Book Your Service', desc: 'Schedule in seconds — pick a date and share any special requirements.', Icon: CalendarCheck, tint: '#9333ea', bg: 'bg-purple-50' },
-  { step: '03', title: 'Get Expert Help', desc: 'Connect with a trusted agency for end-to-end support until you’re done.', Icon: CheckCircle2, tint: colors.emerald[600], bg: 'bg-emerald-50' },
+  { step: '01', title: 'Browse services', desc: 'Filter by category, price and rating, and open the agency behind each service.', Icon: SearchIcon, tint: colors.primary[600], bg: 'bg-indigo-50' },
+  { step: '02', title: 'Book a service', desc: 'Choose a service and send your booking with your preferred date and any requirements.', Icon: CalendarCheck, tint: '#9333ea', bg: 'bg-purple-50' },
+  { step: '03', title: 'Documents and status', desc: 'Upload documents, chat with the agency and follow each booking’s status on the GlobeAdmit website.', Icon: FileText, tint: colors.emerald[600], bg: 'bg-emerald-50' },
 ];
 
 function SectionHeader({ label, title, onViewAll }: { label: string; title: string; onViewAll?: () => void }) {
@@ -35,7 +35,7 @@ function SectionHeader({ label, title, onViewAll }: { label: string; title: stri
       </View>
       {onViewAll ? (
         <Button variant="ghost" size="sm" onPress={onViewAll} rightIcon={<ChevronRight size={14} color={colors.primary[600]} />}>
-          View All
+          View all
         </Button>
       ) : null}
     </View>
@@ -84,44 +84,30 @@ export default function HomeScreen({ navigation }: TabScreenProps<'Home'>) {
 
         <View className="px-5 pt-11 pb-12">
           <View className="flex-row items-center gap-2 self-start bg-white/10 border border-white/20 rounded-full px-3 py-1.5 mb-5">
-            <View className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-            <Text className="text-white/90 text-xs font-semibold">Trusted by 30,000+ clients</Text>
+            <BadgeCheck size={13} color="#a7f3d0" />
+            <Text className="text-white/90 text-xs font-semibold">Verified agencies for students</Text>
           </View>
           <Text className="text-white text-[33px] font-extrabold leading-[1.15] tracking-tight mb-3">
-            Find the Perfect{'\n'}Service for Your Needs
+            Every step of{'\n'}studying abroad.{'\n'}One place.
           </Text>
           <Text className="text-indigo-100 text-[15px] leading-relaxed mb-7 pr-6">
-            Connect with verified agencies for visa, university, legal, insurance & more.
+            Book verified agencies for visas, applications, legal support, translation, immigration advice and insurance.
           </Text>
 
           <SearchBar
             value={searchQuery}
             onChangeText={setSearchQuery}
             onClear={() => setSearchQuery('')}
-            placeholder="Search visa, university, insurance..."
+            placeholder="Student visa, transcripts, insurance"
             onSubmitEditing={() => navigation.navigate('Services', { search: searchQuery || undefined })}
             className="shadow-xl"
           />
-
-          <View className="flex-row gap-2.5 mt-6">
-            {[{ Icon: Building2, label: '500+', sub: 'Agencies' }, { Icon: TrendingUp, label: '10K+', sub: 'Bookings' }, { Icon: Users, label: '50K+', sub: 'Clients' }].map(s => (
-              <View key={s.sub} className="flex-1 flex-row items-center gap-2.5 bg-white/10 border border-white/15 rounded-2xl px-3.5 py-3">
-                <View className="w-8 h-8 rounded-xl bg-white/15 items-center justify-center">
-                  <s.Icon size={15} color="#fde68a" />
-                </View>
-                <View>
-                  <Text className="text-white text-sm font-black leading-none">{s.label}</Text>
-                  <Text className="text-indigo-200 text-[10px] mt-1">{s.sub}</Text>
-                </View>
-              </View>
-            ))}
-          </View>
         </View>
       </View>
 
       {/* Categories */}
       <View className="mt-9">
-        <SectionHeader label="Our Services" title="Browse by Category" onViewAll={() => navigation.navigate('Services')} />
+        <SectionHeader label="Categories" title="Browse by category" onViewAll={() => navigation.navigate('Services')} />
         {categoriesLoading ? (
           <View className="flex-row flex-wrap gap-3 px-5">
             {Array.from({ length: 4 }).map((_, i) => (
@@ -146,7 +132,7 @@ export default function HomeScreen({ navigation }: TabScreenProps<'Home'>) {
 
       {/* Featured services */}
       <View className="mt-9">
-        <SectionHeader label="Top Picks" title="Featured Services" onViewAll={() => navigation.navigate('Services')} />
+        <SectionHeader label="Featured" title="Featured services" onViewAll={() => navigation.navigate('Services')} />
         {featuredLoading ? (
           <View className="flex-row gap-3 px-5">
             <SkeletonCard />
@@ -172,9 +158,9 @@ export default function HomeScreen({ navigation }: TabScreenProps<'Home'>) {
         <View className="mb-5">
           <View className="flex-row items-center gap-1.5 bg-indigo-50 self-start rounded-full px-2.5 py-1 mb-2">
             <Sparkles size={11} color={colors.primary[600]} />
-            <Text className="text-[10px] font-bold text-primary-600 uppercase tracking-wide">Simple Process</Text>
+            <Text className="text-[10px] font-bold text-primary-600 uppercase tracking-wide">Simple process</Text>
           </View>
-          <Text className="text-xl font-extrabold text-slate-900">How It Works</Text>
+          <Text className="text-xl font-extrabold text-slate-900">How it works</Text>
         </View>
         <View className="gap-3">
           {HOW_IT_WORKS.map(item => (
@@ -200,8 +186,8 @@ export default function HomeScreen({ navigation }: TabScreenProps<'Home'>) {
           end={{ x: 1, y: 1 }}
           className="p-5 gap-4">
           {[
-            { Icon: ShieldCheck, title: 'Verified Agencies', desc: 'Every agency is manually reviewed before listing.' },
-            { Icon: TrendingUp, title: 'Best Price Guarantee', desc: 'Transparent pricing, no hidden fees.' },
+            { Icon: ShieldCheck, title: 'Verified agencies', desc: 'Our admin team reviews an agency before it gets a verified mark.' },
+            { Icon: FileText, title: 'Clear prices', desc: 'Each service shows its price and price type before you book.' },
           ].map(t => (
             <View key={t.title} className="flex-row items-start gap-3">
               <View className="w-10 h-10 rounded-xl bg-white/15 items-center justify-center">
@@ -218,7 +204,7 @@ export default function HomeScreen({ navigation }: TabScreenProps<'Home'>) {
 
       {/* Agencies */}
       <View className="mt-9">
-        <SectionHeader label="Our Partners" title="Top Rated Agencies" onViewAll={() => navigation.navigate('Agencies')} />
+        <SectionHeader label="Agencies" title="Agencies on GlobeAdmit" onViewAll={() => navigation.navigate('Agencies')} />
         {agenciesLoading ? (
           <View className="px-5">
             <Skeleton className="w-64 h-52 rounded-2xl" />
@@ -246,16 +232,16 @@ export default function HomeScreen({ navigation }: TabScreenProps<'Home'>) {
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
           className="p-6 items-center">
-          <Text className="text-white text-xl font-extrabold text-center mb-2">Ready to Get Started?</Text>
+          <Text className="text-white text-xl font-extrabold text-center mb-2">Ready when your documents are</Text>
           <Text className="text-indigo-100 text-sm text-center mb-5 leading-relaxed">
-            Join thousands of satisfied clients who found the right service on GlobeAdmit.
+            Find a service by category, compare agencies and book the one you need.
           </Text>
           <Button
             variant="secondary"
             className="bg-white"
             rightIcon={<ArrowRight size={16} color={colors.primary[700]} />}
             onPress={() => navigation.navigate('Services')}>
-            Browse Services
+            Find a service
           </Button>
         </LinearGradient>
       </View>

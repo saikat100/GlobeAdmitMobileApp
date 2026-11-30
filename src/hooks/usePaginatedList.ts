@@ -33,7 +33,7 @@ export function usePaginatedList<T>(fetcher: (page: number) => Promise<PageResul
       setPage(res.meta.page);
       setTotalPages(res.meta.totalPages || 1);
     } catch (e: any) {
-      setError(e?.message ?? 'Something went wrong');
+      setError(e?.message ?? 'Something went wrong. Please try again.');
     } finally {
       setLoading(false);
       setRefreshing(false);

@@ -10,9 +10,15 @@ import { colors, gradients } from '../../lib/theme';
 import type { TabScreenProps } from '../../navigation/types';
 
 const DASHBOARD_LABEL: Record<string, string> = {
-  ADMIN: 'Admin Panel',
-  AGENCY: 'Agency Dashboard',
-  USER: 'My Dashboard',
+  ADMIN: 'Admin panel',
+  AGENCY: 'Agency dashboard',
+  USER: 'My dashboard',
+};
+
+const ROLE_LABEL: Record<string, string> = {
+  ADMIN: 'Admin',
+  AGENCY: 'Agency',
+  USER: 'Student or guardian',
 };
 
 function MenuRow({ icon, label, onPress }: { icon: React.ReactNode; label: string; onPress: () => void }) {
@@ -32,7 +38,7 @@ function MenuRow({ icon, label, onPress }: { icon: React.ReactNode; label: strin
 export default function AccountScreen({ navigation }: TabScreenProps<'Account'>) {
   const { user, isAuthenticated, logout } = useAuth();
 
-  const comingSoon = (feature: string) => Alert.alert('Coming soon', `${feature} is being built in an upcoming update.`);
+  const comingSoon = (feature: string) => Alert.alert('Not in the app yet', `${feature} is not available in the app yet. Please use the GlobeAdmit website for now.`);
 
   if (!isAuthenticated || !user) {
     return (
@@ -50,13 +56,13 @@ export default function AccountScreen({ navigation }: TabScreenProps<'Account'>)
           </View>
           <Text className="text-xl font-bold text-slate-900 mb-2 text-center">Sign in to your account</Text>
           <Text className="text-sm text-slate-500 text-center leading-relaxed mb-8">
-            Track bookings, message agencies, and manage your profile — all in one place.
+            Sign in, or create an account to book verified agencies for your study-abroad plans.
           </Text>
           <Button size="lg" fullWidth onPress={() => navigation.navigate('Login')}>
-            Sign In
+            Sign in
           </Button>
           <Button variant="outline" size="lg" fullWidth className="mt-3" onPress={() => navigation.navigate('Register')}>
-            Create Account
+            Create account
           </Button>
         </View>
       </Screen>
@@ -76,7 +82,7 @@ export default function AccountScreen({ navigation }: TabScreenProps<'Account'>)
               {user.email}
             </Text>
             <View className="self-start bg-white/15 rounded-full px-2.5 py-0.5 mt-2">
-              <Text className="text-white text-[10px] font-bold uppercase tracking-wide">{user.role}</Text>
+              <Text className="text-white text-[10px] font-bold uppercase tracking-wide">{ROLE_LABEL[user.role] ?? user.role}</Text>
             </View>
           </View>
         </LinearGradient>
@@ -89,7 +95,7 @@ export default function AccountScreen({ navigation }: TabScreenProps<'Account'>)
           />
           <MenuRow
             icon={<FileText size={18} color={colors.primary[600]} />}
-            label="My Bookings"
+            label="My bookings"
             onPress={() => comingSoon('Bookings')}
           />
           <MenuRow
@@ -104,13 +110,13 @@ export default function AccountScreen({ navigation }: TabScreenProps<'Account'>)
           />
           <MenuRow
             icon={<UserIcon size={18} color={colors.primary[600]} />}
-            label="Edit Profile"
+            label="Edit profile"
             onPress={() => comingSoon('Profile editing')}
           />
           {user.role === 'ADMIN' ? (
             <MenuRow
               icon={<ShieldCheck size={18} color={colors.primary[600]} />}
-              label="Platform Settings"
+              label="Platform settings"
               onPress={() => comingSoon('Platform settings')}
             />
           ) : null}
@@ -124,7 +130,7 @@ export default function AccountScreen({ navigation }: TabScreenProps<'Account'>)
           textClassName="text-red-600"
           className="border-red-200"
           onPress={logout}>
-          Log Out
+          Sign out
         </Button>
       </ScrollView>
     </Screen>

@@ -55,7 +55,7 @@ export default function ForgotPasswordScreen({ navigation }: RootStackScreenProp
             Check your inbox and follow the instructions.
           </Text>
           <Button size="lg" fullWidth className="mt-8" leftIcon={<ArrowLeft size={16} color="#fff" />} onPress={() => navigation.navigate('Login')}>
-            Back to Login
+            Back to sign in
           </Button>
         </View>
       </Screen>
@@ -105,7 +105,7 @@ export default function ForgotPasswordScreen({ navigation }: RootStackScreenProp
           <View className="flex-row justify-center mt-8">
             <Text className="text-sm text-slate-500">Remember your password? </Text>
             <Button variant="link" size="sm" className="p-0 h-auto" onPress={() => navigation.navigate('Login')}>
-              Back to Login
+              Back to sign in
             </Button>
           </View>
         </ScrollView>
