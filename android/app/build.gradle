@@ -79,7 +79,7 @@ android {
 
     namespace "com.awesomeapp"
     defaultConfig {
-        applicationId "com.awesomeapp"
+        applicationId "com.globeadmit.app"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1

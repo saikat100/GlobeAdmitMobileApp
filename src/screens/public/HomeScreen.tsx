@@ -91,14 +91,14 @@ export default function HomeScreen({ navigation }: TabScreenProps<'Home'>) {
             Find the Perfect{'\n'}Service for Your Needs
           </Text>
           <Text className="text-indigo-100 text-[15px] leading-relaxed mb-7 pr-6">
-            Connect with verified agencies for visa, apartments, university & more.
+            Connect with verified agencies for visa, university, legal, insurance & more.
           </Text>
 
           <SearchBar
             value={searchQuery}
             onChangeText={setSearchQuery}
             onClear={() => setSearchQuery('')}
-            placeholder="Search visa, apartment, university..."
+            placeholder="Search visa, university, insurance..."
             onSubmitEditing={() => navigation.navigate('Services', { search: searchQuery || undefined })}
             className="shadow-xl"
           />
@@ -248,7 +248,7 @@ export default function HomeScreen({ navigation }: TabScreenProps<'Home'>) {
           className="p-6 items-center">
           <Text className="text-white text-xl font-extrabold text-center mb-2">Ready to Get Started?</Text>
           <Text className="text-indigo-100 text-sm text-center mb-5 leading-relaxed">
-            Join thousands of satisfied clients who found the right service on Dayfuna.
+            Join thousands of satisfied clients who found the right service on GlobeAdmit.
           </Text>
           <Button
             variant="secondary"

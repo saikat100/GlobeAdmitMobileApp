@@ -54,7 +54,7 @@ export default function LoginScreen({ navigation }: RootStackScreenProps<'Login'
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} className="flex-1">
         <ScrollView keyboardShouldPersistTaps="handled" contentContainerClassName="px-5 pt-4 pb-10">
           <Text className="text-2xl font-bold text-slate-900">Welcome back</Text>
-          <Text className="text-sm text-slate-500 mt-1 mb-8">Sign in to your Dayfuna account</Text>
+          <Text className="text-sm text-slate-500 mt-1 mb-8">Sign in to your GlobeAdmit account</Text>
 
           <View className="gap-4">
             <Controller

@@ -1,18 +1,33 @@
-# DayfunaMobileApp — Context
+# GlobeAdmitMobileApp — Context
 
-React Native mobile app for **Dayfuna**, a multi-vendor service marketplace (visa, apartments, university applications, legal support, etc.). Currently a **browse-and-sign-in** app: public discovery screens plus auth. It talks to the production `DayfunaBackend`.
+React Native mobile app for **GlobeAdmit**, a multi-vendor service marketplace (visa, apartments, university applications, legal support, etc.). Currently a **browse-and-sign-in** app: public discovery screens plus auth. It talks to the production `GlobeAdmitBackend`.
 
 Sibling repos (each has its own git):
 
 | Folder | What | Remote |
 |---|---|---|
-| `DayfunaMobileApp` (this) | React Native app | — (history: "Initial commit" → "hero section complete") |
-| `DayfunaBackend` | Express + Prisma + MySQL API | `saikat100/DayfunaAPI` |
-| `DayfunaFrontend` | React + Vite web app | `saikat100/Dayfuna-new` |
+| `GlobeAdmitMobileApp` (this) | React Native app | — (history: "Initial commit" → "hero section complete") |
+| `GlobeAdmitBackend` | Express + Prisma + MySQL API | `saikat100/GlobeAdmitBackend` |
+| `GlobeAdmitFrontend` | React + Vite web app | `saikat100/GlobeAdmitFrontend` |
+
+## Business
+
+**GlobeAdmit** is a multi-vendor marketplace for **students going abroad to study**. Clients (USER) book services from verified agencies (AGENCY); admins (ADMIN) run the platform. Domain: globeadmit.
+
+Service categories (seeded in `GlobeAdmitBackend/prisma/seed.ts`):
+
+1. Visa Processing
+2. University Application
+3. Legal Support
+4. Document Translation
+5. Immigration Consultation
+6. Health Insurance
+
+Sister business: **Dayfuna** (Airbnb-style stays & travel). The two products share the same codebase structure but are separate apps with separate databases, repos and deployments. Apartment Rental and Travel Packages belong to Dayfuna, not here.
 
 ## Naming quirk
 
-The project was created from the RN template as `AwesomeApp`. `app.json` has `name: "AwesomeApp"`, `displayName: "Dayfuna"`, and the native projects are `ios/AwesomeApp*` and `android/`. `package.json` name is also `AwesomeApp`. Do not rename the `name` field without updating native projects.
+The project was created from the RN template as `AwesomeApp`. `app.json` has `name: "AwesomeApp"`, `displayName: "GlobeAdmit"`, Android `applicationId` / iOS bundle id are `com.globeadmit.app` (so it installs next to the Dayfuna app), and the native projects are `ios/AwesomeApp*` and `android/`. `package.json` name is also `AwesomeApp`. Do not rename the `name` field without updating native projects.
 
 ## Stack
 
@@ -30,7 +45,7 @@ React Native 0.87, React 19.2, TypeScript 6, React Navigation 7 (native-stack + 
 
 ## Backend connection
 
-`src/config/env.ts`: `API_BASE_URL = 'https://dayfuna.com/api/v1'` — dev and prod both hit the **live** API (there is no local backend wired in). Change this constant to point at a local server (on a real device use the machine's LAN IP; the Android emulator uses `10.0.2.2`; `localhost` won't work).
+`src/config/env.ts`: `API_BASE_URL = 'https://globeadmit.com/api/v1'` — dev and prod both hit the **live** API (there is no local backend wired in). Change this constant to point at a local server (on a real device use the machine's LAN IP; the Android emulator uses `10.0.2.2`; `localhost` won't work).
 
 ## Layout
 
@@ -75,6 +90,6 @@ Implemented UI: browse services/agencies/blogs, detail pages, search/filter, aut
 ## Gotchas
 
 - Dev builds hit production data; be careful with register/login test accounts.
-- `README.md` is the unmodified RN template and says nothing about Dayfuna.
+- `README.md` is the unmodified RN template and says nothing about GlobeAdmit.
 - `.gitignore` should keep `ios/Pods`, `ios/build`, `android/build` and `vendor/bundle` out of git — verify before committing.
 - Git identity for commits/pushes is `saikat100` — no Claude attribution.

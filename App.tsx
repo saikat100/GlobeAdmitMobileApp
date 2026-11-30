@@ -1,5 +1,5 @@
 /**
- * Dayfuna — mobile app entry point.
+ * GlobeAdmit — mobile app entry point.
  *
  * @format
  */

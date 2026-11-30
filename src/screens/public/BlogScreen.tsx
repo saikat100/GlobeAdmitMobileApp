@@ -34,7 +34,7 @@ function BlogCard({ post, onPress }: { post: Blog; onPress: () => void }) {
         <View className="flex-row items-center justify-between pt-2 mt-1 border-t border-slate-100">
           <View className="flex-row items-center gap-1.5">
             <User size={12} color={colors.slate[400]} />
-            <Text className="text-xs text-slate-400">{post.author?.name ?? 'Dayfuna Team'}</Text>
+            <Text className="text-xs text-slate-400">{post.author?.name ?? 'GlobeAdmit Team'}</Text>
           </View>
           {date ? (
             <View className="flex-row items-center gap-1.5">
@@ -58,7 +58,7 @@ export default function BlogScreen({ navigation }: TabScreenProps<'Blog'>) {
     <SafeAreaView edges={['top']} className="flex-1 bg-slate-50">
       <View className="px-5 pt-4 pb-3">
         <Text className="text-2xl font-extrabold text-slate-900">Blog</Text>
-        <Text className="text-sm text-slate-500 mt-1">Articles, guides, and updates from the Dayfuna team.</Text>
+        <Text className="text-sm text-slate-500 mt-1">Articles, guides, and updates from the GlobeAdmit team.</Text>
       </View>
 
       {loading ? (

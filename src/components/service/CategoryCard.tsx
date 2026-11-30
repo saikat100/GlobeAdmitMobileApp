@@ -5,9 +5,7 @@ import {
   Compass,
   GraduationCap,
   Globe,
-  House,
   Languages,
-  Plane,
   Scale,
   ShieldCheck,
 } from 'lucide-react-native';
@@ -29,10 +27,8 @@ interface CategoryConfig {
 
 const CATEGORY_CONFIG: Record<string, CategoryConfig> = {
   'visa processing': { Icon: Globe, bg: 'bg-indigo-50', iconColor: colors.primary[500] },
-  'apartment rental': { Icon: House, bg: 'bg-blue-50', iconColor: '#3b82f6' },
   'university application': { Icon: GraduationCap, bg: 'bg-emerald-50', iconColor: colors.emerald[500] },
   'legal support': { Icon: Scale, bg: 'bg-amber-50', iconColor: colors.amber[500] },
-  'travel packages': { Icon: Plane, bg: 'bg-rose-50', iconColor: '#f43f5e' },
   'document translation': { Icon: Languages, bg: 'bg-cyan-50', iconColor: colors.cyan[500] },
   'immigration consultation': { Icon: Compass, bg: 'bg-purple-50', iconColor: '#a855f7' },
   'health insurance': { Icon: ShieldCheck, bg: 'bg-teal-50', iconColor: '#14b8a6' },

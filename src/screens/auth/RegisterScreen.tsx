@@ -101,7 +101,7 @@ export default function RegisterScreen({ navigation }: RootStackScreenProps<'Reg
         <Header onBack={() => navigation.goBack()} />
         <View className="flex-1 px-5 pt-4">
           <Text className="text-2xl font-bold text-slate-900 text-center">Create your account</Text>
-          <Text className="text-sm text-slate-500 mt-1 mb-8 text-center">How would you like to use Dayfuna?</Text>
+          <Text className="text-sm text-slate-500 mt-1 mb-8 text-center">How would you like to use GlobeAdmit?</Text>
 
           <View className="gap-4">
             <Pressable
@@ -178,7 +178,7 @@ export default function RegisterScreen({ navigation }: RootStackScreenProps<'Reg
                 render={({ field: { onChange, onBlur, value } }) => (
                   <Input
                     label="Agency Name"
-                    placeholder="Acme Travel Agency"
+                    placeholder="Acme Education Consultancy"
                     value={value}
                     onChangeText={onChange}
                     onBlur={onBlur}
